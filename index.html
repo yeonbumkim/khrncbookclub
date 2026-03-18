@@ -814,7 +814,8 @@
                 description: "나치 강제수용소에서의 극한 체험을 바탕으로, 인간이 어떤 상황에서도 삶의 의미를 찾을 수 있다는 희망의 메시지를 전하는 로고테라피의 창시자 빅터 프랭클의 대표작.",
                 rating: "",
                 presenter: "임교아",
-                participants: ["이희태", "임교아", "장성만", "김연범"]
+                upcoming: true,
+                participants: []
             },
             {
                 title: "돈으로 살 수 없는 것들",
@@ -842,6 +843,9 @@
                 const ratingDisplay = book.rating
                     ? `&#9733; ${book.rating} / 5.0`
                     : '&#9733; 평가 전';
+                const participantDisplay = book.upcoming
+                    ? '모임 예정'
+                    : `${book.participants.length}명 참여`;
                 bookCard.innerHTML = `
                     <div class="book-number">#${totalBooks - index}</div>
                     <div class="service-category">${book.date} | ${book.category}</div>
@@ -849,7 +853,7 @@
                     <div class="service-author">${book.author} | 발제: ${book.presenter}</div>
                     <p class="service-description">${book.description}</p>
                     <div class="service-footer">
-                        <div class="service-rating">${ratingDisplay} | ${book.participants.length}명 참여</div>
+                        <div class="service-rating">${ratingDisplay} | ${participantDisplay}</div>
                         <div class="service-arrow">📖</div>
                     </div>
                 `;
